@@ -18,7 +18,7 @@ async function connect()
 async function publishToQueue(queue, data={})
 {
     if (!channel||!connection) await connect();
-    await channel.assetQueue(queue, {
+    await channel.assertQueue(queue, {
         durable: true,
     })
     channel.sendToQueue(queue, Buffer.from(JSON.stringify(data)), {
